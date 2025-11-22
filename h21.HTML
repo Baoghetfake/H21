@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wiki Mienobi — Static</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-6">
+  <div class="max-w-3xl mx-auto">
+    <h1 class="text-3xl font-bold mb-4">Wiki Mienobi — Bản Tĩnh</h1><input id="search" type="text" placeholder="Tìm nhân vật…"
+  class="w-full p-2 mb-4 border rounded" />
+
+<div id="results" class="space-y-4"></div>
+
+  </div>  <script>
+    const characters = [
+      { name: "Aokiri", desc: "Nhân vật thuộc nhóm Mienobi, có khí chất trầm ổn." },
+      { name: "Sakiu", desc: "Tính cách năng động, thường là tâm điểm mỗi lần xuất hiện." },
+      { name: "Suzuki / Nolabeul", desc: "Người có hai danh xưng, đóng vai trò quan trọng trong cốt truyện." },
+      { name: "Umino Sōya", desc: "Mang phong thái nhẹ nhàng, bí ẩn, thu hút người đối diện." },
+      { name: "Mitsura Renkō", desc: "Sở hữu tư duy sắc bén, hay phân tích tình huống." },
+      { name: "Sakurai Sakito", desc: "Một nhân vật kín tiếng nhưng nhiều chiều sâu." }
+    ];
+
+    const input = document.getElementById("search");
+    const results = document.getElementById("results");
+
+    function render(list) {
+      results.innerHTML = list.map(c => `
+        <div class="p-4 bg-white rounded shadow">
+          <h2 class="text-xl font-semibold">${c.name}</h2>
+          <p class="text-gray-700">${c.desc}</p>
+        </div>`).join("");
+    }
+
+    input.addEventListener("input", e => {
+      const q = e.target.value.toLowerCase();
+      const filtered = characters.filter(c => c.name.toLowerCase().includes(q));
+      render(filtered);
+    });
+
+    render(characters);
+  </script></body>
+</html>
